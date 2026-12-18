@@ -117,10 +117,6 @@ app.delete("/deletesupplier/:id",async(req,res)=>{
 
 
 
-// Home route
-app.get("/", (req, res) => {
-    res.send("Welcome to Luxury Car Booking System");
-});
 
 // Start server
 app.listen(PORT, () => {

@@ -43,13 +43,13 @@ const product = mongoose.model("product",productschema)
 // supplier model
 const supplier = mongoose.model("supplier",supplierschema)
 
+
+// performing product CRUD 
 // Add a new product.
 app.post("/postproduct",async(req,res)=>{
     const data = await product.create(req.body);
     res.json(data);
 });
-
-// performing product CRUD 
 
 // Get all products.
 app.get("/getdata",async(req,res)=>{
@@ -80,9 +80,39 @@ app.delete("/deletedata/:id",async(req,res)=>{
 
 // performing supplier CRUD 
 
-// Get all supplier.
+// Add a new supplier.
+app.post('/postsuppliers',async(req,res)=>{
+    const data = await supplier.create(req.body);
+    res.json(data);
+});
 
+// Get all suppliers.
+app.get("/getsuppliers",async(req,res)=>{
+    const data = await supplier.find(req.body);
+    res.json(data);
+});
 
+// Get a single supplier by ID.
+app.get("/getsupplier/:id",async(req,res)=>{
+    let id = req.params.id
+    const data = await supplier.findById(id);
+    res.json(data);
+});
+
+// Update supplier details.
+ app.put("/updatesupplier/:id",async(req,res)=>{
+    const data = await supplier.findByIdAndUpdate(
+        req.params.id,
+        req.body
+    );
+    res.json(data);
+ });
+
+//  Delete a supplier.
+app.delete("/deletesupplier/:id",async(req,res)=>{
+    const data = await supplier.findByIdAndDelete(req.params.id);
+    res.json(data);
+});
 
 
 
